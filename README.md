@@ -5,7 +5,7 @@ Juego social para jugar en persona con un solo celular. Todos reciben una palabr
 ## 📱 Cómo Jugar
 
 ### 1️⃣ Configuración
-1. Abrí `index.html` en el navegador (ideal: celular)
+1. Abrí <https://gonmasia.github.io/impostor/> en el celular (o `index.html` en la compu)
 2. Elegí:
    - **Número de jugadores:** 4 a 20
    - **Número de impostores:** la app sugiere una cantidad según los jugadores
@@ -24,15 +24,15 @@ Juego social para jugar en persona con un solo celular. Todos reciben una palabr
 
 ### 4️⃣ Votación y ganador
 - Discutan y voten en persona quién creen que es el impostor
-- En la app, toquen **DECLARAR GANADOR** y elijan quién ganó:
-  - 👥 **Grupo:** si descubrieron al impostor
-  - 🎭 **Impostor:** si pasó desapercibido (o adivinó la palabra)
+- En la app, toquen **DECLARAR GANADOR** y elijan cómo terminó; ahí se muestran la palabra y los impostores
 
 ## 🏆 Puntaje
 
-- Cada jugador del bando ganador suma **+1 punto** en la sesión
+- 👥 **Descubrieron al impostor:** +1 a cada uno del grupo
+- 🎭 **Nadie lo descubrió:** +2 a cada impostor
+- 🎯 **Lo descubrieron, pero adivinó la palabra:** +1 a cada impostor
 - El puntaje acumulado se ve en la pantalla final y en **Estadísticas**
-- Las estadísticas históricas por jugador se guardan en el dispositivo
+- Las estadísticas históricas por jugador se guardan en el dispositivo y se pueden borrar
 
 ## 🔄 Rondas y sesiones
 
@@ -41,6 +41,7 @@ Juego social para jugar en persona con un solo celular. Todos reciben una palabr
   - Cambiar la cantidad de impostores y la temática
   - **Agregar o quitar jugadores** (mínimo 4)
 - La app evita repetir palabras y reduce la probabilidad de que el mismo jugador sea impostor dos rondas seguidas
+- Si se recarga la página o se cierra la app, al volver se puede **continuar la partida**
 - **TERMINAR** cierra la sesión y muestra un resumen
 
 ## 🗂️ Categorías
@@ -62,10 +63,12 @@ Comida, Animales, Películas, Series, Videojuegos, Deportes, Lugares, Profesione
 ## 📱 Características técnicas
 
 - ✅ PWA: funciona offline después de la primera carga
-- ✅ No requiere instalación ni internet
+- ✅ No requiere instalación
 - ✅ Modo claro/oscuro y efectos de sonido (ambos configurables)
 - ✅ Optimizado para móviles
-- ✅ Archivos: `index.html`, `styles.css`, `game.js`, `manifest.json`, `sw.js`
+- ✅ Archivos: `index.html`, `styles.css`, `words.js` (palabras por temática), `game.js`, `manifest.json`, `sw.js`, `icons/`
+- 🧪 Tests: `npm install` y `npm test` (solo para desarrollo; el juego no tiene dependencias)
+- 🚀 Al publicar cambios, subir la versión de `CACHE_NAME` en `sw.js`
 
 ## 🎉 ¡A JUGAR!
 

@@ -4,11 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>El Impostor - Juego de Pistas</title>
-    <meta name="description" content="Juego de pistas y deducción social para 4-10 jugadores">
+    <meta name="description" content="Juego de pistas y deducción social para 4 a 20 jugadores">
     <meta name="theme-color" content="#667eea">
     <link rel="manifest" href="manifest.json">
     <link rel="stylesheet" href="styles.css">
-    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='75' font-size='80'>🎭</text></svg>">
+    <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+    <link rel="apple-touch-icon" href="icons/icon-180.png">
 </head>
 <body>
     <!-- Theme Toggle Button -->
@@ -37,11 +38,11 @@
                 </button>
                 <div id="instructionsContent" class="instructions-content collapsed">
                     <ol>
-                        <li><strong>Roles secretos:</strong> Todos los jugadores recibirán una palabra secreta, EXCEPTO uno: el impostor.</li>
+                        <li><strong>Roles secretos:</strong> Todos reciben la misma palabra secreta, EXCEPTO los impostores.</li>
                         <li><strong>Dar pistas:</strong> Cada jugador debe dar una pista sobre la palabra sin decirla directamente.</li>
                         <li><strong>El impostor:</strong> Debe intentar pasar desapercibido y adivinar cuál es la palabra secreta.</li>
-                        <li><strong>Descubrir:</strong> Al final de la ronda, voten para descubrir quién es el impostor.</li>
-                        <li><strong>Ganar:</strong> El grupo gana si descubren al impostor. El impostor gana si adivina la palabra o pasa desapercibido.</li>
+                        <li><strong>Descubrir:</strong> Al final de la ronda, voten en persona quién es el impostor.</li>
+                        <li><strong>Puntos:</strong> +1 a cada uno del grupo si descubren al impostor. +2 al impostor si nadie lo descubre, o +1 si lo descubren pero adivina la palabra.</li>
                     </ol>
                 </div>
             </div>
@@ -50,21 +51,29 @@
                 <h3 class="config-title">⚙️ Configuración del Juego</h3>
 
                 <div class="config-group">
-                    <label>Número de jugadores</label>
-                    <input type="number" id="playerCount" min="4" max="20" value="6" inputmode="numeric" oninput="game.updateImpostorSuggestion()">
-                    <span class="config-hint">Mínimo 4, máximo 20 jugadores</span>
-                </div>
-
-                <div class="config-group">
-                    <label>Número de impostores <span id="impostorSuggestion" class="suggestion-badge"></span></label>
-                    <div class="impostor-controls">
-                        <input type="number" id="impostorCount" min="1" value="1" inputmode="numeric">
+                    <label for="playerCount">Jugadores</label>
+                    <div class="stepper">
+                        <button type="button" class="btn-step" onclick="game.stepInput('playerCount', -1)" aria-label="Restar uno">−</button>
+                        <input type="number" id="playerCount" min="4" max="20" value="6" inputmode="numeric" oninput="game.updateImpostorSuggestion()">
+                        <button type="button" class="btn-step" onclick="game.stepInput('playerCount', 1)" aria-label="Sumar uno">＋</button>
                     </div>
-                    <span class="config-hint">Elige manualmente o sigue la sugerencia</span>
+                    <span class="config-hint">De 4 a 20</span>
                 </div>
 
                 <div class="config-group">
-                    <label>Temática</label>
+                    <div class="label-row">
+                        <label for="impostorCount">Impostores</label>
+                        <button type="button" id="impostorSuggestion" class="suggestion-badge"></button>
+                    </div>
+                    <div class="stepper">
+                        <button type="button" class="btn-step" onclick="game.stepInput('impostorCount', -1)" aria-label="Restar uno">−</button>
+                        <input type="number" id="impostorCount" min="1" max="10" value="1" inputmode="numeric">
+                        <button type="button" class="btn-step" onclick="game.stepInput('impostorCount', 1)" aria-label="Sumar uno">＋</button>
+                    </div>
+                </div>
+
+                <div class="config-group">
+                    <label for="category">Temática</label>
                     <select id="category" onchange="game.handleCategoryChange()">
                         <optgroup label="Popular">
                             <option value="comida">🍕 Comida</option>
@@ -100,9 +109,9 @@
                 </div>
 
                 <div id="customWordsSection" class="config-group" style="display: none;">
-                    <label>Escribe tus palabras personalizadas</label>
+                    <label for="customWords">Escribí tus palabras</label>
                     <textarea id="customWords" placeholder="Pizza, Hamburguesa, Tacos, Sushi, Pasta..." rows="4"></textarea>
-                    <span class="config-hint">Mínimo 10 palabras separadas por comas</span>
+                    <span class="config-hint">Mínimo 10 palabras distintas, separadas por comas o renglones</span>
                 </div>
             </div>
 
@@ -110,14 +119,15 @@
                 <span class="btn-text">CONTINUAR</span>
                 <span class="btn-icon">→</span>
             </button>
+            <button class="btn-secondary" onclick="game.viewStats()">VER ESTADÍSTICAS</button>
         </div>
     </div>
 
     <!-- Pantalla de Ingreso de Nombres -->
     <div id="screen-names" class="screen">
         <div class="container">
-            <h2>Ingresa los Nombres</h2>
-            <p>Cada jugador ingresará su nombre</p>
+            <h2>¿Quiénes juegan?</h2>
+            <p>Anotalos en el orden en que están sentados. Si dejás uno vacío, queda "Jugador N".</p>
 
             <div id="nameInputs" class="name-inputs">
                 <!-- Los inputs se generarán dinámicamente -->
@@ -140,7 +150,7 @@
                 <h3 class="config-title">👥 Jugadores (<span id="playerEditCount"></span>)</h3>
                 <div id="playerEditList" class="player-edit-list"></div>
                 <div class="add-player-row">
-                    <input type="text" id="newPlayerName" placeholder="Nombre del nuevo jugador" maxlength="20">
+                    <input type="text" id="newPlayerName" placeholder="Nuevo jugador" aria-label="Nombre del nuevo jugador" maxlength="20" autocomplete="off" enterkeyhint="done" onkeydown="if (event.key === 'Enter') game.addPlayer()">
                     <button class="btn-add-player" onclick="game.addPlayer()" aria-label="Agregar jugador">＋</button>
                 </div>
                 <span class="config-hint">Podés sumar o quitar jugadores para la próxima ronda</span>
@@ -150,53 +160,26 @@
                 <h3 class="config-title">🎯 Configuración de la Ronda</h3>
 
                 <div class="config-group">
-                    <label>Número de impostores <span id="impostorSuggestionRound" class="suggestion-badge"></span></label>
-                    <div class="impostor-controls">
-                        <input type="number" id="impostorCountRound" min="1" value="1" inputmode="numeric">
+                    <div class="label-row">
+                        <label for="impostorCountRound">Impostores</label>
+                        <button type="button" id="impostorSuggestionRound" class="suggestion-badge"></button>
                     </div>
-                    <span class="config-hint">Ajusta si quieres cambiar la cantidad</span>
+                    <div class="stepper">
+                        <button type="button" class="btn-step" onclick="game.stepInput('impostorCountRound', -1)" aria-label="Restar uno">−</button>
+                        <input type="number" id="impostorCountRound" min="1" max="10" value="1" inputmode="numeric">
+                        <button type="button" class="btn-step" onclick="game.stepInput('impostorCountRound', 1)" aria-label="Sumar uno">＋</button>
+                    </div>
                 </div>
 
                 <div class="config-group">
-                    <label>Temática</label>
-                    <select id="categoryRound" onchange="game.handleCategoryChangeRound()">
-                        <optgroup label="Popular">
-                            <option value="comida">🍕 Comida</option>
-                            <option value="animales">🐶 Animales</option>
-                            <option value="peliculas">🎬 Películas</option>
-                            <option value="series">📺 Series</option>
-                            <option value="videojuegos">🎮 Videojuegos</option>
-                            <option value="deportes">⚽ Deportes</option>
-                        </optgroup>
-                        <optgroup label="Cultura">
-                            <option value="lugares">🌍 Lugares</option>
-                            <option value="profesiones">👨‍⚕️ Profesiones</option>
-                            <option value="musica">🎵 Música</option>
-                            <option value="naturaleza">🌳 Naturaleza</option>
-                            <option value="tecnologia">💻 Tecnología</option>
-                        </optgroup>
-                        <optgroup label="Objetos">
-                            <option value="objetos">📱 Objetos</option>
-                            <option value="vehiculos">🚗 Vehículos</option>
-                            <option value="festividades">🎄 Festividades</option>
-                        </optgroup>
-                        <optgroup label="Argentina">
-                            <option value="argentina">🇦🇷 Argentina</option>
-                            <option value="marcasargentinas">🏢 Marcas ARG</option>
-                            <option value="comidasargentinas">🍖 Comidas ARG</option>
-                            <option value="provincias">🗺️ Provincias ARG</option>
-                        </optgroup>
-                        <optgroup label="Especial">
-                            <option value="aleatorio">🎲 Aleatorio</option>
-                            <option value="personalizada">✨ Personalizada</option>
-                        </optgroup>
-                    </select>
+                    <label for="categoryRound">Temática</label>
+                    <select id="categoryRound" onchange="game.handleCategoryChangeRound()"></select>
                 </div>
 
                 <div id="customWordsSectionRound" class="config-group" style="display: none;">
-                    <label>Escribe tus palabras personalizadas</label>
+                    <label for="customWordsRound">Escribí tus palabras</label>
                     <textarea id="customWordsRound" placeholder="Pizza, Hamburguesa, Tacos, Sushi, Pasta..." rows="4"></textarea>
-                    <span class="config-hint">Mínimo 10 palabras separadas por comas</span>
+                    <span class="config-hint">Mínimo 10 palabras distintas, separadas por comas o renglones</span>
                 </div>
             </div>
 
@@ -219,8 +202,8 @@
                 </div>
             </div>
             <h2><span id="currentPlayerName"></span></h2>
-            <p class="warning">⚠️ No dejes que otros vean tu palabra</p>
-            <button class="btn-primary" onclick="game.revealWord()">VER MI PALABRA</button>
+            <p class="warning">⚠️ Pasale el celular a esta persona</p>
+            <button class="btn-primary" onclick="game.revealWord()">SOY YO, VER MI ROL</button>
         </div>
     </div>
 
@@ -255,19 +238,25 @@
             <div id="roundResult" class="round-result" style="display: none;"></div>
 
             <div id="winnerSection" class="winner-section">
-                <h3 style="text-align: center; margin-bottom: 15px;">¿Quién ganó?</h3>
+                <h3 style="text-align: center; margin-bottom: 15px;">¿Cómo terminó?</h3>
                 <div style="display: flex; gap: 10px; flex-direction: column;">
                     <button class="btn-winner btn-group" onclick="game.declareWinner('group')">
-                        👥 GANÓ EL GRUPO
+                        👥 DESCUBRIERON AL IMPOSTOR
+                        <small>+1 para cada uno del grupo</small>
                     </button>
                     <button class="btn-winner btn-impostor" onclick="game.declareWinner('impostor')">
-                        🎭 GANÓ EL IMPOSTOR
+                        🎭 NADIE LO DESCUBRIÓ
+                        <small>+2 para el impostor</small>
+                    </button>
+                    <button class="btn-winner btn-impostor-guess" onclick="game.declareWinner('impostor', true)">
+                        🎯 LO DESCUBRIERON, PERO ADIVINÓ
+                        <small>+1 para el impostor</small>
                     </button>
                 </div>
             </div>
 
             <button class="btn-primary" id="declareWinnerBtn" onclick="game.toggleWinnerSection()">DECLARAR GANADOR</button>
-            <button class="btn-secondary" onclick="game.playAgain()">JUGAR NUEVA RONDA</button>
+            <button class="btn-secondary" id="newRoundBtn" onclick="game.playAgain()">JUGAR NUEVA RONDA</button>
             <button class="btn-secondary" onclick="game.viewStats()">VER ESTADÍSTICAS</button>
             <button class="btn-secondary btn-danger" onclick="game.endGame()">TERMINAR</button>
         </div>
@@ -279,9 +268,9 @@
             <h2>📊 ESTADÍSTICAS</h2>
 
             <div class="stats-tabs">
-                <button class="stats-tab active" onclick="game.showStatsTab('session', event)">Sesión Actual</button>
-                <button class="stats-tab" onclick="game.showStatsTab('history', event)">Historial</button>
-                <button class="stats-tab" onclick="game.showStatsTab('players', event)">Jugadores</button>
+                <button class="stats-tab active" data-tab="session" onclick="game.showStatsTab('session')">Sesión Actual</button>
+                <button class="stats-tab" data-tab="history" onclick="game.showStatsTab('history')">Historial</button>
+                <button class="stats-tab" data-tab="players" onclick="game.showStatsTab('players')">Jugadores</button>
             </div>
 
             <div id="stats-session" class="stats-content active">
@@ -302,13 +291,15 @@
                 </div>
             </div>
 
-            <button class="btn-secondary" onclick="game.backToFinal()">VOLVER</button>
+            <button class="btn-secondary" onclick="game.backFromStats()">VOLVER</button>
+            <button class="btn-secondary btn-danger" onclick="game.clearStats()">BORRAR ESTADÍSTICAS</button>
         </div>
     </div>
 
     <!-- Overlay para modales y celebraciones -->
     <div id="gameOverlay" class="game-overlay" style="display: none;"></div>
 
+    <script src="words.js"></script>
     <script src="game.js"></script>
     <script>
         // Register service worker for PWA
