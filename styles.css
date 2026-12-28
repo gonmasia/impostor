@@ -58,7 +58,7 @@ body {
 /* ========== Toggle Buttons ========== */
 
 .theme-toggle {
-    position: fixed;
+    position: absolute;
     top: 20px;
     right: 20px;
     z-index: 1000;
@@ -85,7 +85,7 @@ body {
 }
 
 .sound-toggle {
-    position: fixed;
+    position: absolute;
     top: 20px;
     right: 90px;
     z-index: 1000;
@@ -116,7 +116,8 @@ body {
 .screen {
     display: none;
     min-height: 100vh;
-    padding: 20px;
+    /* Arriba queda lugar para los botones de sonido y tema */
+    padding: 76px 20px 20px;
     justify-content: center;
     align-items: center;
     opacity: 0;
@@ -162,7 +163,7 @@ body {
 
 .game-title-wrapper {
     position: relative;
-    padding: 40px 20px;
+    padding: 10px 20px;
     margin-bottom: 20px;
 }
 
@@ -393,24 +394,53 @@ p {
     border-radius: 20px;
     font-size: 0.8rem;
     font-weight: 600;
-    margin-left: 10px;
-    animation: badgePulse 2s ease-in-out infinite;
+    border: none;
+    min-height: 36px;
+    cursor: pointer;
     box-shadow: 0 2px 10px rgba(39, 174, 96, 0.4);
 }
 
-@keyframes badgePulse {
-    0%, 100% {
-        transform: scale(1);
-        box-shadow: 0 2px 10px rgba(39, 174, 96, 0.4);
-    }
-    50% {
-        transform: scale(1.05);
-        box-shadow: 0 4px 15px rgba(39, 174, 96, 0.6);
-    }
+.label-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 20px 0 10px;
 }
 
-.impostor-controls {
-    position: relative;
+.label-row label {
+    margin: 0;
+}
+
+.stepper {
+    display: flex;
+    gap: 8px;
+}
+
+.stepper input {
+    flex: 1;
+    min-width: 0;
+    appearance: textfield;
+    -moz-appearance: textfield;
+}
+
+.stepper input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+}
+
+.btn-step {
+    width: 56px;
+    flex-shrink: 0;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--text-color);
+    background: var(--card-bg);
+    border: 2px solid rgba(102, 126, 234, 0.4);
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+.btn-step:active {
+    background: var(--card-bg-hover);
 }
 
 .config textarea {
@@ -523,8 +553,6 @@ p {
     padding: 20px;
     border-radius: 12px;
     margin: 20px 0;
-    max-height: 400px;
-    overflow-y: auto;
 }
 
 .name-input-group {
@@ -678,6 +706,17 @@ p {
     box-shadow: 0 4px 15px rgba(0,0,0,0.3);
 }
 
+.btn-winner small {
+    display: block;
+    margin-top: 4px;
+    font-weight: 400;
+}
+
+.btn-impostor-guess {
+    background: linear-gradient(135deg, #b9770e, #935116);
+    color: white;
+}
+
 .btn-group {
     background: linear-gradient(135deg, #27ae60, #2ecc71);
     color: white;
@@ -716,7 +755,7 @@ p {
 }
 
 .winner-section.winner-visible {
-    max-height: 300px;
+    max-height: 480px;
     opacity: 1;
     padding: 20px;
     margin: 15px 0;
@@ -809,8 +848,8 @@ p {
     background: rgba(231, 76, 60, 0.2);
     border: 1px solid rgba(231, 76, 60, 0.5);
     color: #e74c3c;
-    width: 32px;
-    height: 32px;
+    width: 44px;
+    height: 44px;
     border-radius: 50%;
     font-size: 1rem;
     font-weight: bold;
@@ -938,9 +977,10 @@ p {
 }
 
 .hold-area {
-    min-height: 320px;
+    /* Alto fijo: si cambiara según el rol o la palabra, se notaría de lejos */
+    height: 320px;
     display: flex;
-    align-items: center;
+    align-items: stretch;
     justify-content: center;
     border: 3px dashed rgba(102, 126, 234, 0.5);
     border-radius: 15px;
@@ -962,6 +1002,7 @@ p {
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: center;
     gap: 15px;
     padding: 40px 20px;
     color: var(--text-secondary);
@@ -980,6 +1021,23 @@ p {
 }
 
 .hold-card .word-card {
+    margin: 0;
+    height: 100%;
+    padding: 20px 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    color: #fff;
+    animation: none;
+}
+
+.word-card-title {
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.word-card-hint {
+    min-height: 3em;
     margin: 0;
 }
 
@@ -1033,35 +1091,20 @@ p {
 }
 
 .secret-word {
-    font-size: 3rem;
+    font-size: 1.8rem;
     font-weight: bold;
-    margin: 25px 0;
-    padding: 20px;
+    margin: 10px 0 20px;
+    padding: 16px 8px;
+    min-height: 108px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
     background: rgba(255,255,255,0.2);
     border-radius: 12px;
     text-transform: uppercase;
     letter-spacing: 2px;
-}
-
-.impostor-tips,
-.crewmate-tips {
-    background: rgba(0,0,0,0.2);
-    padding: 20px;
-    border-radius: 10px;
-    margin-top: 20px;
-    text-align: left;
-}
-
-.impostor-tips ul,
-.crewmate-tips ul {
-    margin-top: 10px;
-    padding-left: 20px;
-}
-
-.impostor-tips li,
-.crewmate-tips li {
-    margin: 8px 0;
-    line-height: 1.4;
 }
 
 /* ========== Word Reminder ========== */
@@ -1107,8 +1150,6 @@ p {
     background: rgba(0,0,0,0.2);
     padding: 15px;
     border-radius: 10px;
-    max-height: 300px;
-    overflow-y: auto;
 }
 
 .player-order-item {
@@ -1502,7 +1543,7 @@ p {
     text-align: center;
 }
 
-.end-stat strong {
+.end-stat .end-stat-value {
     display: block;
     font-size: 1.5rem;
     color: var(--accent-color);
@@ -1547,12 +1588,6 @@ p {
     font-size: 1.6rem;
     font-weight: 800;
     margin-bottom: 10px;
-}
-
-.celebration-round {
-    font-size: 0.95rem;
-    opacity: 0.9;
-    margin-bottom: 25px;
 }
 
 .btn-celebration {
@@ -1623,7 +1658,7 @@ p {
     }
 
     .secret-word {
-        font-size: 2rem;
+        font-size: 1.6rem;
     }
 
     .celebration-icon {
@@ -1632,6 +1667,43 @@ p {
 
     .celebration-title {
         font-size: 1.3rem;
+    }
+}
+
+/* ========== Round Reveal (palabra e impostores al cerrar la ronda) ========== */
+
+.round-reveal {
+    margin: 12px 0;
+    font-weight: 400;
+}
+
+.round-reveal p {
+    margin-bottom: 4px;
+}
+
+.celebration-box .round-reveal {
+    margin-bottom: 25px;
+}
+
+/* ========== Accesibilidad ========== */
+
+button:focus-visible,
+.hold-area:focus-visible {
+    outline: 3px solid #f093fb;
+    outline-offset: 3px;
+}
+
+.modal-box:focus {
+    outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
     }
 }
 

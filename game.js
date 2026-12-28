@@ -1,101 +1,77 @@
-// Base de datos de palabras por categoría
-const wordDatabase = {
-    comida: [
-        'Pizza', 'Hamburguesa', 'Sushi', 'Tacos', 'Pasta', 'Helado', 'Chocolate',
-        'Café', 'Pan', 'Queso', 'Arroz', 'Pollo', 'Ensalada', 'Sopa', 'Galletas',
-        'Banana', 'Manzana', 'Naranja', 'Fresa', 'Agua', 'Jugo', 'Refresco'
-    ],
-    animales: [
-        'Perro', 'Gato', 'León', 'Tigre', 'Elefante', 'Jirafa', 'Mono', 'Caballo',
-        'Vaca', 'Cerdo', 'Oveja', 'Gallina', 'Pez', 'Tiburón', 'Ballena', 'Delfín',
-        'Águila', 'Loro', 'Serpiente', 'Cocodrilo', 'Rana', 'Mariposa', 'Abeja'
-    ],
-    peliculas: [
-        'Titanic', 'Avatar', 'Frozen', 'Toy Story', 'Matrix', 'Inception', 'Gladiador',
-        'Avengers', 'Star Wars', 'Harry Potter', 'Jurassic Park', 'Batman', 'Spiderman',
-        'Shrek', 'Coco', 'Up', 'Nemo', 'Cars', 'Ratatouille', 'Wall-E'
-    ],
-    deportes: [
-        'Fútbol', 'Básquetbol', 'Tenis', 'Voleibol', 'Béisbol', 'Golf', 'Natación',
-        'Ciclismo', 'Atletismo', 'Boxeo', 'Karate', 'Yoga', 'Surf', 'Esquí', 'Hockey',
-        'Rugby', 'Ping Pong', 'Badminton', 'Escalada', 'Gimnasia'
-    ],
-    lugares: [
-        'París', 'Nueva York', 'Tokio', 'Londres', 'Roma', 'Egipto', 'China', 'Brasil',
-        'Australia', 'Playa', 'Montaña', 'Desierto', 'Selva', 'Ciudad', 'Pueblo',
-        'Aeropuerto', 'Hospital', 'Escuela', 'Parque', 'Museo', 'Cine', 'Restaurante'
-    ],
-    profesiones: [
-        'Doctor', 'Maestro', 'Policía', 'Bombero', 'Chef', 'Piloto', 'Ingeniero',
-        'Arquitecto', 'Dentista', 'Enfermero', 'Músico', 'Actor', 'Deportista', 'Pintor',
-        'Escritor', 'Programador', 'Abogado', 'Científico', 'Veterinario', 'Fotógrafo'
-    ],
-    objetos: [
-        'Teléfono', 'Computadora', 'Reloj', 'Llave', 'Lápiz', 'Libro', 'Mesa', 'Silla',
-        'Cama', 'Almohada', 'Espejo', 'Cepillo', 'Tijeras', 'Martillo', 'Linterna',
-        'Paraguas', 'Mochila', 'Botella', 'Vaso', 'Plato', 'Cuchara', 'Tenedor'
-    ],
-    vehiculos: [
-        'Auto', 'Moto', 'Bicicleta', 'Camión', 'Autobús', 'Tren', 'Avión', 'Barco',
-        'Submarino', 'Helicóptero', 'Cohete', 'Ambulancia', 'Taxi', 'Patrulla',
-        'Camioneta', 'Scooter', 'Lancha', 'Yate', 'Tractor', 'Excavadora'
-    ],
-    festividades: [
-        'Navidad', 'Año Nuevo', 'Pascua', 'Halloween', 'Cumpleaños', 'San Valentín',
-        'Día del Padre', 'Día de la Madre', 'Independencia', 'Graduación', 'Boda',
-        'Carnaval', 'Acción de Gracias', 'Día de Muertos'
-    ],
-    musica: [
-        'Guitarra', 'Piano', 'Batería', 'Violín', 'Trompeta', 'Flauta', 'Saxofón',
-        'Rock', 'Pop', 'Jazz', 'Reggae', 'Hip Hop', 'Salsa', 'Bachata', 'Tango',
-        'Concierto', 'Disco', 'Canción', 'Banda', 'Cantante'
-    ],
-    naturaleza: [
-        'Árbol', 'Flor', 'Rosa', 'Sol', 'Luna', 'Estrella', 'Nube', 'Lluvia', 'Trueno',
-        'Río', 'Lago', 'Mar', 'Océano', 'Montaña', 'Valle', 'Bosque', 'Pradera',
-        'Volcán', 'Cascada', 'Arcoíris', 'Viento', 'Nieve'
-    ],
-    tecnologia: [
-        'Internet', 'WiFi', 'Email', 'Redes Sociales', 'Instagram', 'Facebook', 'YouTube',
-        'Netflix', 'Spotify', 'Google', 'App', 'Software', 'Hardware', 'Mouse', 'Teclado',
-        'Monitor', 'USB', 'Bluetooth', 'Tablet', 'Smartwatch', 'Videojuego', 'PlayStation'
-    ],
-    argentina: [
-        'Maradona', 'Messi', 'Gardel', 'Evita Perón', 'San Martín', 'Sarmiento', 'Borges',
-        'Charly García', 'Soda Stereo', 'Fangio', 'Del Potro', 'Ginóbili', 'Batistuta',
-        'Riquelme', 'Kempes', 'Mafalda', 'Les Luthiers', 'Mirtha Legrand', 'Susana Giménez',
-        'Ricardo Darín', 'Fito Páez', 'Mercedes Sosa', 'Tango', 'Asado', 'Mate',
-        'Obelisco', 'Iguazú', 'Glaciar Perito Moreno', 'Boca Juniors', 'River Plate'
-    ],
-    series: [
-        'Los Simuladores', 'Casados con Hijos', 'Okupas', 'El Marginal', 'Stranger Things',
-        'Breaking Bad', 'Game of Thrones', 'Friends', 'The Office', 'La Casa de Papel',
-        'Narcos', 'Black Mirror', 'The Crown', 'Peaky Blinders', 'Squid Game',
-        'The Mandalorian', 'Wednesday', 'The Last of Us', 'The Boys', 'Sex Education'
-    ],
-    videojuegos: [
-        'FIFA', 'Fortnite', 'Minecraft', 'GTA', 'Call of Duty', 'League of Legends',
-        'Counter Strike', 'Valorant', 'Among Us', 'Fall Guys', 'Rocket League', 'Overwatch',
-        'The Last of Us', 'God of War', 'Zelda', 'Mario Bros', 'Pokemon', 'Roblox',
-        'Free Fire', 'PUBG', 'Clash Royale', 'Candy Crush', 'Subway Surfers'
-    ],
-    marcasargentinas: [
-        'Arcor', 'Quilmes', 'Fernet Branca', 'Havanna', 'Terma', 'Bagley', 'Milka Argentina',
-        'La Serenísima', 'Marolio', 'Cindor', 'Sancor', 'Cachafaz', 'Tofi', 'Águila',
-        'YPF', 'Aerolíneas Argentinas', 'Mercado Libre', 'Globant', 'Despegar', 'Farmacity'
-    ],
-    comidasargentinas: [
-        'Asado', 'Empanadas', 'Milanesa', 'Choripán', 'Locro', 'Mate', 'Dulce de Leche',
-        'Alfajor', 'Facturas', 'Pizza Argentina', 'Fugazzeta', 'Humita', 'Tamales', 'Provoleta',
-        'Chimichurri', 'Bife de Chorizo', 'Medialunas', 'Panqueques', 'Pastelitos', 'Fernet con Cola'
-    ],
-    provincias: [
-        'Buenos Aires', 'Córdoba', 'Santa Fe', 'Mendoza', 'Tucumán', 'Entre Ríos', 'Salta',
-        'Chaco', 'Corrientes', 'Misiones', 'Santiago del Estero', 'San Juan', 'Jujuy',
-        'Río Negro', 'Neuquén', 'Formosa', 'Chubut', 'San Luis', 'Catamarca', 'La Rioja',
-        'La Pampa', 'Santa Cruz', 'Tierra del Fuego'
-    ]
+// Límites y claves de almacenamiento
+const MIN_PLAYERS = 4;
+const MAX_PLAYERS = 20;
+const MIN_CUSTOM_WORDS = 10;
+const STORAGE_KEYS = {
+    history: 'impostorGameHistory',
+    stats: 'impostorPlayerStats',
+    session: 'impostorSession',
+    names: 'impostorLastPlayers'
 };
+
+// Campos de `game` que se guardan para retomar la partida tras una recarga
+const SESSION_FIELDS = [
+    'players', 'impostorCount', 'category', 'secretWord', 'currentRound',
+    'currentPlayerIndex', 'starterIndex', 'roundClosed', 'usedWords', 'customWordsList',
+    'recentImpostors', 'previousImpostors', 'sessionRounds', 'sessionScores'
+];
+
+/** Escapa texto ingresado por el usuario antes de insertarlo como HTML. */
+function escapeHtml(text) {
+    const entities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+    return String(text).replace(/[&<>"']/g, char => entities[char]);
+}
+
+/** Lee JSON de localStorage; devuelve `fallback` si falta, está corrupto o es de otro tipo. */
+function readStorage(key, fallback) {
+    try {
+        const value = JSON.parse(localStorage.getItem(key));
+        const valid = value && typeof value === 'object' && Array.isArray(value) === Array.isArray(fallback);
+        return valid ? value : fallback;
+    } catch (error) {
+        console.warn(`No se pudo leer ${key}`, error);
+        return fallback;
+    }
+}
+
+/** Guarda JSON en localStorage; si no hay espacio o está bloqueado, el juego sigue igual. */
+function writeStorage(key, value) {
+    try {
+        localStorage.setItem(key, JSON.stringify(value));
+    } catch (error) {
+        console.warn(`No se pudo guardar ${key}`, error);
+    }
+}
+
+/** Diccionario sin prototipo, para que un nombre como "constructor" sea una clave más. */
+function toDictionary(source = {}) {
+    return Object.assign(Object.create(null), source);
+}
+
+/** Separa palabras por comas o renglones y descarta vacías y repetidas. */
+function parseCustomWords(text) {
+    const words = new Map();
+    text.split(/[,;\n]+/).map(w => w.trim()).filter(Boolean).forEach(word => {
+        const key = word.toLowerCase();
+        if (!words.has(key)) words.set(key, word);
+    });
+    return [...words.values()];
+}
+
+/** Devuelve el mensaje de error de la configuración, o null si es válida. */
+function validateCounts(playerCount, impostorCount) {
+    if (!Number.isInteger(playerCount) || playerCount < MIN_PLAYERS || playerCount > MAX_PLAYERS) {
+        return `La cantidad de jugadores va de ${MIN_PLAYERS} a ${MAX_PLAYERS}`;
+    }
+    if (!Number.isInteger(impostorCount) || impostorCount < 1) {
+        return 'Tiene que haber al menos 1 impostor';
+    }
+    const maxImpostors = Math.floor(playerCount / 2);
+    if (impostorCount > maxImpostors) {
+        return `Máximo ${maxImpostors} impostores para ${playerCount} jugadores`;
+    }
+    return null;
+}
 
 // Estado del juego
 const game = {
@@ -120,7 +96,12 @@ const game = {
     // Session management
     sessionActive: false,
     sessionRounds: [],
-    sessionScores: {},
+    sessionScores: toDictionary(),
+    starterIndex: 0,
+    draftNames: [],
+    statsReturnScreen: 'screen-final',
+    _wakeLock: null,
+    _overlayTimer: null,
 
     // Shared AudioContext (fix memory leak - one instance reused)
     getAudioContext() {
@@ -212,6 +193,7 @@ const game = {
 
         const toast = document.createElement('div');
         toast.className = `game-toast toast-${type}`;
+        toast.setAttribute('role', 'alert');
         toast.textContent = message;
         document.body.appendChild(toast);
 
@@ -225,8 +207,9 @@ const game = {
 
     showModal(title, body, actions) {
         const overlay = document.getElementById('gameOverlay');
+        clearTimeout(this._overlayTimer);
         overlay.innerHTML = `
-            <div class="modal-box">
+            <div class="modal-box" role="dialog" aria-modal="true" aria-label="${title}" tabindex="-1">
                 <h3>${title}</h3>
                 <div class="modal-body">${body}</div>
                 <div class="modal-actions" id="modalActions"></div>
@@ -246,36 +229,50 @@ const game = {
             });
             actionsDiv.appendChild(btn);
         });
+        overlay.querySelector('.modal-box').focus();
     },
 
-    showCelebration(winner) {
+    showCelebration(round) {
         this.playSound('celebration');
         const overlay = document.getElementById('gameOverlay');
-        const isImpostor = winner === 'impostor';
+        clearTimeout(this._overlayTimer);
+        const isImpostor = round.winner === 'impostor';
         const icon = isImpostor ? '🎭' : '👥';
         const text = isImpostor ? '¡Ganó el Impostor!' : '¡Ganó el Grupo!';
         const cls = isImpostor ? 'celebration-impostor' : 'celebration-group';
 
         overlay.innerHTML = `
-            <div class="celebration-box ${cls}">
+            <div class="celebration-box ${cls}" role="dialog" aria-modal="true" aria-label="${text}">
                 <div class="celebration-icon">${icon}</div>
                 <h2 class="celebration-title">${text}</h2>
-                <p class="celebration-round">Ronda ${this.currentRound} guardada</p>
+                ${this.roundRevealHTML(round)}
                 <button class="btn-celebration" id="closeCelebration">CONTINUAR</button>
             </div>
         `;
         overlay.style.display = 'flex';
         requestAnimationFrame(() => overlay.classList.add('visible'));
 
-        document.getElementById('closeCelebration').addEventListener('click', () => {
-            this.closeOverlay();
-        });
+        const closeBtn = document.getElementById('closeCelebration');
+        closeBtn.addEventListener('click', () => this.closeOverlay());
+        closeBtn.focus();
+    },
+
+    /** HTML con la palabra y los impostores de una ronda ya cerrada. */
+    roundRevealHTML(round) {
+        const label = round.impostors.length > 1 ? 'Impostores' : 'Impostor';
+        return `
+            <div class="round-reveal">
+                <p>La palabra era <strong>${escapeHtml(round.word)}</strong></p>
+                <p>${label}: <strong>${round.impostors.map(escapeHtml).join(', ')}</strong></p>
+            </div>
+        `;
     },
 
     closeOverlay() {
         const overlay = document.getElementById('gameOverlay');
         overlay.classList.remove('visible');
-        setTimeout(() => {
+        clearTimeout(this._overlayTimer);
+        this._overlayTimer = setTimeout(() => {
             overlay.style.display = 'none';
             overlay.innerHTML = '';
         }, 300);
@@ -317,15 +314,15 @@ const game = {
             impostorCount: this.impostorCount
         };
 
-        const history = JSON.parse(localStorage.getItem('impostorGameHistory') || '[]');
+        const history = this.loadGameHistory();
         history.unshift(gameData);
         if (history.length > 50) history.splice(50);
-        localStorage.setItem('impostorGameHistory', JSON.stringify(history));
+        writeStorage(STORAGE_KEYS.history, history);
         this.updatePlayerStats(gameData);
     },
 
     updatePlayerStats(gameData) {
-        const stats = JSON.parse(localStorage.getItem('impostorPlayerStats') || '{}');
+        const stats = this.loadPlayerStats();
 
         gameData.players.forEach(player => {
             if (!stats[player.name]) {
@@ -355,15 +352,86 @@ const game = {
             }
         });
 
-        localStorage.setItem('impostorPlayerStats', JSON.stringify(stats));
+        writeStorage(STORAGE_KEYS.stats, stats);
     },
 
     loadGameHistory() {
-        return JSON.parse(localStorage.getItem('impostorGameHistory') || '[]');
+        return readStorage(STORAGE_KEYS.history, []);
     },
 
     loadPlayerStats() {
-        return JSON.parse(localStorage.getItem('impostorPlayerStats') || '{}');
+        return toDictionary(readStorage(STORAGE_KEYS.stats, {}));
+    },
+
+    clearStats() {
+        this.showModal('Borrar estadísticas', '<p>Se borran el historial y las estadísticas de todos los jugadores en este dispositivo. No se puede deshacer.</p>', [
+            {
+                label: 'BORRAR',
+                class: 'btn-modal btn-modal-danger',
+                onClick: () => {
+                    localStorage.removeItem(STORAGE_KEYS.history);
+                    localStorage.removeItem(STORAGE_KEYS.stats);
+                    this.renderStats();
+                    this.showToast('Estadísticas borradas', 'success');
+                }
+            },
+            { label: 'CANCELAR', class: 'btn-modal btn-modal-cancel' }
+        ]);
+    },
+
+    // --- Sesión guardada ---
+
+    saveSession() {
+        const session = {};
+        SESSION_FIELDS.forEach(field => { session[field] = this[field]; });
+        writeStorage(STORAGE_KEYS.session, session);
+    },
+
+    clearSession() {
+        localStorage.removeItem(STORAGE_KEYS.session);
+    },
+
+    /** Si quedó una partida a medias (recarga, app cerrada), ofrece retomarla. */
+    offerSavedSession() {
+        const saved = readStorage(STORAGE_KEYS.session, {});
+        const complete = SESSION_FIELDS.every(field => saved[field] !== undefined && saved[field] !== null);
+        if (!complete || !Array.isArray(saved.players) || saved.players.length < MIN_PLAYERS) return;
+
+        const names = saved.players.map(p => escapeHtml(p.name)).join(', ');
+        this.showModal('Partida en curso', `<p>Ronda ${Number(saved.currentRound)} con ${names}.</p>`, [
+            { label: 'CONTINUAR PARTIDA', onClick: () => this.resumeSession(saved) },
+            { label: 'DESCARTAR', class: 'btn-modal btn-modal-cancel', onClick: () => this.clearSession() }
+        ]);
+    },
+
+    resumeSession(saved) {
+        SESSION_FIELDS.forEach(field => { this[field] = saved[field]; });
+        this.sessionScores = toDictionary(saved.sessionScores);
+        this.sessionActive = true;
+        this.keepScreenAwake();
+
+        if (this.currentPlayerIndex >= this.players.length) {
+            this.showFinalScreen();
+        } else {
+            this.updateRevealScreen();
+            this.showScreen('screen-reveal');
+        }
+    },
+
+    /** Evita que la pantalla se apague mientras el celular pasa de mano en mano. */
+    async keepScreenAwake() {
+        if (!('wakeLock' in navigator) || !this.sessionActive) return;
+        if (this._wakeLock && !this._wakeLock.released) return;
+        try {
+            this._wakeLock = await navigator.wakeLock.request('screen');
+        } catch (error) {
+            console.warn('No se pudo mantener la pantalla encendida', error);
+        }
+    },
+
+    releaseScreen() {
+        if (this._wakeLock) this._wakeLock.release();
+        this._wakeLock = null;
     },
 
     // --- Instructions ---
@@ -385,20 +453,40 @@ const game = {
         return Math.floor(playerCount * 0.25);
     },
 
-    updateImpostorSuggestion() {
-        const playerCount = parseInt(document.getElementById('playerCount').value);
-        const suggestionBadge = document.getElementById('impostorSuggestion');
-        const impostorInput = document.getElementById('impostorCount');
-
-        if (!playerCount || playerCount < 4) {
-            suggestionBadge.textContent = '';
-            return;
-        }
+    /** Actualiza el botón "Sugerido" y el máximo de impostores de un formulario. */
+    renderImpostorSuggestion(playerCount, badgeId, inputId) {
+        const badge = document.getElementById(badgeId);
+        const valid = playerCount >= MIN_PLAYERS && playerCount <= MAX_PLAYERS;
+        badge.style.display = valid ? '' : 'none';
+        if (!valid) return;
 
         const suggested = this.suggestedImpostorCount(playerCount);
-        impostorInput.max = Math.floor(playerCount / 2);
-        suggestionBadge.textContent = `Sugerido: ${suggested}`;
-        suggestionBadge.setAttribute('data-suggested', suggested);
+        const input = document.getElementById(inputId);
+        input.max = Math.floor(playerCount / 2);
+        badge.textContent = `Usar sugerido: ${suggested}`;
+        badge.onclick = () => {
+            input.value = suggested;
+            this.playSound('click');
+        };
+    },
+
+    updateImpostorSuggestion() {
+        const playerCount = Number(document.getElementById('playerCount').value);
+        this.renderImpostorSuggestion(playerCount, 'impostorSuggestion', 'impostorCount');
+    },
+
+    /** Suma o resta uno a un campo numérico, respetando su mínimo y máximo. */
+    stepInput(inputId, delta) {
+        const input = document.getElementById(inputId);
+        const clamp = (el, value) => Math.min(Number(el.max), Math.max(Number(el.min), value));
+        input.value = clamp(input, (Number(input.value) || 0) + delta);
+
+        if (inputId === 'playerCount') {
+            this.updateImpostorSuggestion();
+            const impostors = document.getElementById('impostorCount');
+            impostors.value = clamp(impostors, Number(impostors.value));
+        }
+        this.playSound('click');
     },
 
     // --- Category change ---
@@ -409,27 +497,27 @@ const game = {
         customSection.style.display = category === 'personalizada' ? 'block' : 'none';
     },
 
+    /** Carga las palabras personalizadas de un campo; avisa y devuelve false si no alcanzan. */
+    readCustomWords(inputId) {
+        const words = parseCustomWords(document.getElementById(inputId).value);
+        if (words.length < MIN_CUSTOM_WORDS) {
+            this.showToast(`Hay ${words.length} palabras distintas. Necesitás al menos ${MIN_CUSTOM_WORDS}.`, 'error');
+            return false;
+        }
+        this.customWordsList = words;
+        return true;
+    },
+
     // --- Name entry ---
 
     goToNameEntry() {
         this.playSound('click');
-        const playerCount = parseInt(document.getElementById('playerCount').value);
-        const impostorCount = parseInt(document.getElementById('impostorCount').value);
+        const playerCount = Number(document.getElementById('playerCount').value);
+        const impostorCount = Number(document.getElementById('impostorCount').value);
 
-        if (playerCount < 4) {
-            this.showToast('El número de jugadores debe ser mínimo 4', 'error');
-            return;
-        }
-        if (impostorCount < 1) {
-            this.showToast('Debe haber al menos 1 impostor', 'error');
-            return;
-        }
-        if (impostorCount >= playerCount) {
-            this.showToast('Los impostores deben ser menos que los jugadores', 'error');
-            return;
-        }
-        if (impostorCount > Math.floor(playerCount / 2)) {
-            this.showToast('Máximo 50% de impostores', 'error');
+        const error = validateCounts(playerCount, impostorCount);
+        if (error) {
+            this.showToast(error, 'error');
             return;
         }
 
@@ -437,18 +525,7 @@ const game = {
         this.impostorCount = impostorCount;
         this.category = document.getElementById('category').value;
 
-        if (this.category === 'personalizada') {
-            const customWordsInput = document.getElementById('customWords').value.trim();
-            if (!customWordsInput) {
-                this.showToast('Debes escribir al menos 10 palabras separadas por comas', 'error');
-                return;
-            }
-            this.customWordsList = customWordsInput.split(',').map(w => w.trim()).filter(w => w.length > 0);
-            if (this.customWordsList.length < 10) {
-                this.showToast(`Solo escribiste ${this.customWordsList.length} palabras. Necesitas al menos 10.`, 'error');
-                return;
-            }
-        }
+        if (this.category === 'personalizada' && !this.readCustomWords('customWords')) return;
 
         const nameInputsDiv = document.getElementById('nameInputs');
         nameInputsDiv.innerHTML = '';
@@ -457,50 +534,90 @@ const game = {
             const inputGroup = document.createElement('div');
             inputGroup.className = 'name-input-group';
             inputGroup.innerHTML = `
-                <label>Jugador ${i}:</label>
-                <input type="text" id="playerName${i}" placeholder="Nombre del jugador ${i}" value="Jugador ${i}">
+                <label for="playerName${i}">Jugador ${i}</label>
+                <input type="text" id="playerName${i}" placeholder="Jugador ${i}" maxlength="20"
+                    autocomplete="off" autocapitalize="words" enterkeyhint="${i < playerCount ? 'next' : 'done'}">
             `;
             nameInputsDiv.appendChild(inputGroup);
+
+            const input = inputGroup.querySelector('input');
+            input.value = this.draftNames[i - 1] || '';
+            input.addEventListener('keydown', e => {
+                if (e.key !== 'Enter') return;
+                e.preventDefault();
+                const next = document.getElementById(`playerName${i + 1}`);
+                if (next) next.focus();
+                else input.blur();
+            });
         }
 
         this.showScreen('screen-names');
 
-        setTimeout(() => {
-            document.getElementById('playerName1').focus();
-            document.getElementById('playerName1').select();
-        }, 300);
+    },
+
+    /** Recuerda los nombres escritos; los genéricos ("Jugador 3") quedan vacíos. */
+    rememberNames(names) {
+        this.draftNames = names.map(name => /^Jugador \d+$/.test(name) ? '' : name);
+        writeStorage(STORAGE_KEYS.names, this.draftNames);
+    },
+
+    readNameInputs() {
+        return [...document.querySelectorAll('#nameInputs input')].map(input => input.value.trim());
+    },
+
+    /** Precarga la configuración inicial con el grupo de la última vez. */
+    loadLastPlayers() {
+        this.draftNames = readStorage(STORAGE_KEYS.names, []).map(String);
+        if (this.draftNames.length >= MIN_PLAYERS && this.draftNames.length <= MAX_PLAYERS) {
+            document.getElementById('playerCount').value = this.draftNames.length;
+        }
     },
 
     backToStart() {
+        this.rememberNames(this.readNameInputs());
         this.showScreen('screen-start');
     },
 
     // --- Start game ---
 
     startGame() {
-        this.playSound('success');
-        this.players = [];
-        for (let i = 1; i <= this.playerCount; i++) {
-            const nameInput = document.getElementById(`playerName${i}`);
-            let name = nameInput.value.trim();
-            if (!name) name = `Jugador ${i}`;
-            this.players.push({ id: i, name: name, isImpostor: false });
+        const typed = this.readNameInputs();
+        const names = typed.map((name, i) => name || `Jugador ${i + 1}`);
+        const lower = names.map(name => name.toLowerCase());
+        const repeated = lower.findIndex((name, i) => lower.indexOf(name) !== i);
+        if (repeated !== -1) {
+            this.showToast(`"${names[repeated]}" está repetido: usá nombres distintos`, 'error');
+            document.getElementById(`playerName${repeated + 1}`).focus();
+            return;
         }
+
+        this.playSound('success');
+        this.rememberNames(typed);
 
         if (!this.sessionActive) {
             this.sessionActive = true;
             this.sessionRounds = [];
-            this.sessionScores = {};
+            this.sessionScores = toDictionary();
             this.recentImpostors = [];
             this.previousImpostors = [];
             this.currentRound = 1;
         }
 
+        this.dealRound(names);
+    },
+
+    /** Reparte roles y palabra entre los jugadores dados y arranca la revelación. */
+    dealRound(names) {
+        this.players = names.map((name, index) => ({ id: index + 1, name, isImpostor: false }));
         this.roundClosed = false;
         this.selectImpostors();
         this.selectSecretWord();
+        this.starterIndex = this.pickStarter();
         this.currentPlayerIndex = 0;
+        this.saveSession();
+        this.keepScreenAwake();
 
+        document.getElementById('winnerSection').classList.remove('winner-visible');
         this.showScreen('screen-reveal');
         this.updateRevealScreen();
     },
@@ -590,51 +707,24 @@ const game = {
         const btn = document.getElementById('nextPlayerBtn');
         const isLast = this.currentPlayerIndex === this.players.length - 1;
 
-        // La tarjeta del impostor usa el mismo color y sonido que las demás:
+        // Las dos tarjetas comparten estructura, color, tamaño y sonido:
         // cualquier diferencia visible o audible delataría el rol a los que están cerca
-        let cardHTML;
-        if (player.isImpostor) {
-            cardHTML = `
-                <div class="word-card crewmate">
-                    <h1>🎭 ERES EL IMPOSTOR</h1>
-                    <p style="font-size: 1.2rem; margin-top: 20px;">
-                        Escucha las pistas de los demás e intenta adivinar la palabra secreta.
-                        Debes dar pistas convincentes sin saber cuál es la palabra.
-                    </p>
-                    <div class="impostor-tips">
-                        <strong>Tips:</strong>
-                        <ul>
-                            <li>Da pistas vagas pero creíbles</li>
-                            <li>Imita el estilo de otros jugadores</li>
-                            <li>No seas demasiado específico</li>
-                        </ul>
-                    </div>
-                </div>
-            `;
-        } else {
-            cardHTML = `
-                <div class="word-card crewmate">
-                    <h1>🔍 TU PALABRA ES:</h1>
-                    <div class="secret-word">${this.secretWord}</div>
-                    <p style="font-size: 1rem; margin-top: 20px; opacity: 0.9;">
-                        Da pistas que ayuden a otros a identificar al impostor,<br>
-                        pero no reveles la palabra directamente.
-                    </p>
-                    <div class="crewmate-tips">
-                        <strong>Tips:</strong>
-                        <ul>
-                            <li>Sé específico pero no obvio</li>
-                            <li>Evita sinónimos directos</li>
-                            <li>Piensa en características únicas</li>
-                        </ul>
-                    </div>
-                </div>
-            `;
-        }
+        const title = player.isImpostor ? 'TU ROL' : 'TU PALABRA';
+        const main = player.isImpostor ? 'IMPOSTOR' : escapeHtml(this.secretWord);
+        const hint = player.isImpostor
+            ? 'Escuchá las pistas, disimulá e intentá adivinar la palabra.'
+            : 'Da una pista que ayude al grupo sin regalarle la palabra al impostor.';
+        const cardHTML = `
+            <div class="word-card crewmate">
+                <p class="word-card-title">${title}</p>
+                <div class="secret-word">${main}</div>
+                <p class="word-card-hint">${hint}</p>
+            </div>
+        `;
 
         wordDisplay.innerHTML = `
-            <p class="hold-hint"><strong>${player.name}</strong>, tu rol se muestra solo mientras presionás</p>
-            <div class="hold-area" id="holdArea">
+            <p class="hold-hint"><strong>${escapeHtml(player.name)}</strong>, tu rol se muestra solo mientras presionás</p>
+            <div class="hold-area" id="holdArea" role="button" tabindex="0" aria-label="Mantené presionado para ver tu rol">
                 <div class="hold-placeholder" id="holdPlaceholder">
                     <span class="hold-lock">🔒</span>
                     <span class="hold-text">MANTENÉ PRESIONADO<br>PARA VER TU ROL</span>
@@ -680,10 +770,18 @@ const game = {
         holdArea.addEventListener('pointerleave', hide);
         holdArea.addEventListener('pointercancel', hide);
         holdArea.addEventListener('contextmenu', e => e.preventDefault());
+
+        // Teclado: mantener Espacio o Enter
+        holdArea.addEventListener('keydown', e => {
+            if (e.key === ' ' || e.key === 'Enter') show(e);
+        });
+        holdArea.addEventListener('keyup', hide);
+        holdArea.addEventListener('blur', hide);
     },
 
     nextPlayer() {
         this.currentPlayerIndex++;
+        this.saveSession();
 
         if (this.currentPlayerIndex >= this.players.length) {
             this.showFinalScreen();
@@ -700,7 +798,7 @@ const game = {
         const orderListHTML = playOrder.map((player, index) => {
             return `<div class="player-order-item">
                         <span class="order-number">${index + 1}</span>
-                        <span class="player-name">${player.name}</span>
+                        <span class="player-name">${escapeHtml(player.name)}</span>
                     </div>`;
         }).join('');
 
@@ -717,32 +815,38 @@ const game = {
         this.showScreen('screen-final');
     },
 
-    generatePlayOrder() {
-        // Mantiene el orden de la lista y solo sortea quién arranca.
-        // El impostor puede arrancar, pero con probabilidad baja (peso 0.2 vs 1.0):
-        // si nunca pudiera, arrancar primero probaría inocencia.
-        const weights = this.players.map(p => p.isImpostor ? 0.2 : 1.0);
+    pickStarter() {
+        // El impostor puede arrancar, con peso 0.5 contra 1.0 del resto: arrancar sin pistas
+        // le cuesta más, pero si casi nunca le tocara, arrancar primero probaría inocencia.
+        const weights = this.players.map(p => p.isImpostor ? 0.5 : 1.0);
         let random = Math.random() * weights.reduce((s, w) => s + w, 0);
-        let start = 0;
         for (let i = 0; i < weights.length; i++) {
             random -= weights[i];
-            if (random <= 0) {
-                start = i;
-                break;
-            }
+            if (random <= 0) return i;
         }
-        return [...this.players.slice(start), ...this.players.slice(0, start)];
+        return 0;
+    },
+
+    /** Mantiene el orden de la lista, empezando por el jugador sorteado para la ronda. */
+    generatePlayOrder() {
+        return [...this.players.slice(this.starterIndex), ...this.players.slice(0, this.starterIndex)];
     },
 
     updateFinalScreenState() {
         const declareBtn = document.getElementById('declareWinnerBtn');
+        const newRoundBtn = document.getElementById('newRoundBtn');
         const result = document.getElementById('roundResult');
+
+        declareBtn.style.display = this.roundClosed ? 'none' : '';
+        result.style.display = this.roundClosed ? 'block' : 'none';
+        // Con la ronda cerrada, el paso siguiente es jugar otra
+        newRoundBtn.className = this.roundClosed ? 'btn-primary' : 'btn-secondary';
+
         if (this.roundClosed) {
-            declareBtn.style.display = 'none';
-            result.style.display = 'block';
+            const round = this.sessionRounds[this.sessionRounds.length - 1];
+            const text = round.winner === 'impostor' ? '🎭 Ganó el Impostor' : '👥 Ganó el Grupo';
+            result.innerHTML = text + this.roundRevealHTML(round);
         } else {
-            declareBtn.style.display = '';
-            result.style.display = 'none';
             result.innerHTML = '';
         }
     },
@@ -765,7 +869,7 @@ const game = {
             <div class="scoreboard-list">
                 ${entries.map(([name, points]) => `
                     <div class="scoreboard-item ${points === maxScore && maxScore > 0 ? 'leader' : ''}">
-                        <span class="scoreboard-name">${name}</span>
+                        <span class="scoreboard-name">${escapeHtml(name)}</span>
                         <span class="scoreboard-points">${points}</span>
                     </div>
                 `).join('')}
@@ -777,9 +881,29 @@ const game = {
 
     playAgain() {
         this.playSound('click');
-        this.currentRound++;
+        if (this.roundClosed) {
+            this.openNewRound();
+            return;
+        }
+        this.showModal('Falta declarar el ganador', `<p>La ronda ${this.currentRound} todavía no suma puntos para nadie.</p>`, [
+            {
+                label: 'DECLARAR GANADOR',
+                onClick: () => {
+                    const section = document.getElementById('winnerSection');
+                    section.classList.add('winner-visible');
+                    section.scrollIntoView({ block: 'center' });
+                }
+            },
+            {
+                label: 'SEGUIR SIN PUNTOS',
+                class: 'btn-modal btn-modal-cancel',
+                onClick: () => this.openNewRound()
+            }
+        ]);
+    },
 
-        document.getElementById('nextRoundNumber').textContent = this.currentRound;
+    openNewRound() {
+        document.getElementById('nextRoundNumber').textContent = this.currentRound + 1;
         document.getElementById('impostorCountRound').value = this.impostorCount;
         document.getElementById('categoryRound').value = this.category;
         document.getElementById('customWordsRound').value = this.customWordsList.join(', ');
@@ -794,8 +918,7 @@ const game = {
     },
 
     updateImpostorSuggestionRound() {
-        const suggested = this.suggestedImpostorCount(this.editablePlayers.length);
-        document.getElementById('impostorSuggestionRound').textContent = `Sugerido: ${suggested}`;
+        this.renderImpostorSuggestion(this.editablePlayers.length, 'impostorSuggestionRound', 'impostorCountRound');
     },
 
     // --- Player editing between rounds ---
@@ -805,15 +928,15 @@ const game = {
         document.getElementById('playerEditCount').textContent = this.editablePlayers.length;
         list.innerHTML = this.editablePlayers.map((name, index) => `
             <div class="player-edit-item">
-                <span class="player-name">${name}</span>
-                <button class="btn-remove-player" onclick="game.removePlayer(${index})" aria-label="Quitar jugador">✕</button>
+                <span class="player-name">${escapeHtml(name)}</span>
+                <button class="btn-remove-player" onclick="game.removePlayer(${index})" aria-label="Quitar a ${escapeHtml(name)}">✕</button>
             </div>
         `).join('');
     },
 
     removePlayer(index) {
-        if (this.editablePlayers.length <= 4) {
-            this.showToast('Se necesitan mínimo 4 jugadores', 'error');
+        if (this.editablePlayers.length <= MIN_PLAYERS) {
+            this.showToast(`Se necesitan mínimo ${MIN_PLAYERS} jugadores`, 'error');
             return;
         }
         this.playSound('click');
@@ -828,6 +951,10 @@ const game = {
 
         if (!name) {
             this.showToast('Escribí el nombre del jugador', 'error');
+            return;
+        }
+        if (this.editablePlayers.length >= MAX_PLAYERS) {
+            this.showToast(`Máximo ${MAX_PLAYERS} jugadores`, 'error');
             return;
         }
         if (this.editablePlayers.some(n => n.toLowerCase() === name.toLowerCase())) {
@@ -850,51 +977,22 @@ const game = {
     },
 
     startNewRound() {
-        this.impostorCount = parseInt(document.getElementById('impostorCountRound').value);
-        this.category = document.getElementById('categoryRound').value;
+        const impostorCount = Number(document.getElementById('impostorCountRound').value);
+        const category = document.getElementById('categoryRound').value;
 
-        if (this.editablePlayers.length < 4) {
-            this.showToast('Se necesitan al menos 4 jugadores', 'error');
+        const error = validateCounts(this.editablePlayers.length, impostorCount);
+        if (error) {
+            this.showToast(error, 'error');
             return;
         }
-
-        if (this.category === 'personalizada') {
-            const customWordsText = document.getElementById('customWordsRound').value.trim();
-            if (!customWordsText) {
-                this.showToast('Por favor ingresa palabras personalizadas', 'error');
-                return;
-            }
-            this.customWordsList = customWordsText.split(',').map(w => w.trim()).filter(w => w);
-            if (this.customWordsList.length < 10) {
-                this.showToast('Necesitas al menos 10 palabras personalizadas', 'error');
-                return;
-            }
-        }
-
-        const maxImpostors = Math.floor(this.editablePlayers.length / 2);
-        if (!this.impostorCount || this.impostorCount < 1) {
-            this.showToast('Debe haber al menos 1 impostor', 'error');
-            return;
-        }
-        if (this.impostorCount > maxImpostors) {
-            this.showToast(`Máximo ${maxImpostors} impostores para ${this.editablePlayers.length} jugadores`, 'error');
-            return;
-        }
+        if (category === 'personalizada' && !this.readCustomWords('customWordsRound')) return;
 
         this.playSound('success');
-        this.players = this.editablePlayers.map((name, index) => ({
-            id: index + 1,
-            name: name,
-            isImpostor: false
-        }));
-
-        this.roundClosed = false;
-        this.selectImpostors();
-        this.selectSecretWord();
-        this.currentPlayerIndex = 0;
-
-        this.showScreen('screen-reveal');
-        this.updateRevealScreen();
+        this.impostorCount = impostorCount;
+        this.category = category;
+        this.currentRound++;
+        this.rememberNames(this.editablePlayers);
+        this.dealRound(this.editablePlayers);
     },
 
     // --- End game with confirmation + summary ---
@@ -925,7 +1023,7 @@ const game = {
                 onClick: () => {
                     this.sessionActive = false;
                     this.sessionRounds = [];
-                    this.sessionScores = {};
+                    this.sessionScores = toDictionary();
                     this.currentRound = 0;
                     this.roundClosed = false;
                     this.players = [];
@@ -936,6 +1034,10 @@ const game = {
                     this.usedWords = [];
                     this.recentImpostors = [];
                     this.previousImpostors = [];
+                    this.clearSession();
+                    this.releaseScreen();
+                    this.loadLastPlayers();
+                    this.updateImpostorSuggestion();
                     this.showScreen('screen-start');
                 }
             },
@@ -955,7 +1057,13 @@ const game = {
         this.playSound('click');
     },
 
-    declareWinner(winner) {
+    /**
+     * Cierra la ronda y reparte puntos: +1 a cada uno del grupo si gana, +2 a cada impostor
+     * si no lo descubren, +1 si lo descubren pero adivina la palabra.
+     * @param {'group'|'impostor'} winner Bando ganador.
+     * @param {boolean} impostorGuessedWord Si el impostor ganó adivinando la palabra.
+     */
+    declareWinner(winner, impostorGuessedWord = false) {
         if (this.roundClosed) return;
         this.roundClosed = true;
 
@@ -964,59 +1072,60 @@ const game = {
             word: this.secretWord,
             category: this.category,
             winner: winner,
+            impostorGuessedWord: impostorGuessedWord,
             impostors: this.players.filter(p => p.isImpostor).map(p => p.name),
             timestamp: new Date()
         };
         this.sessionRounds.push(roundData);
 
-        // Puntaje individual: +1 a cada jugador del bando ganador
+        const points = winner === 'impostor' && !impostorGuessedWord ? 2 : 1;
         this.players.forEach(p => {
             const won = (winner === 'impostor') === p.isImpostor;
-            if (this.sessionScores[p.name] === undefined) this.sessionScores[p.name] = 0;
-            if (won) this.sessionScores[p.name]++;
+            this.sessionScores[p.name] = (this.sessionScores[p.name] || 0) + (won ? points : 0);
         });
 
-        this.saveGameToHistory(winner);
+        this.saveGameToHistory(winner, impostorGuessedWord);
+        this.saveSession();
 
         // Cerrar la ronda en la pantalla final
         document.getElementById('winnerSection').classList.remove('winner-visible');
         document.getElementById('totalRoundsPlayed').textContent = this.sessionRounds.length;
         this.updateFinalScreenState();
-        document.getElementById('roundResult').innerHTML = winner === 'impostor'
-            ? '🎭 Ronda cerrada — Ganó el Impostor'
-            : '👥 Ronda cerrada — Ganó el Grupo';
         this.renderScoreboard();
 
-        // Show celebration overlay
-        this.showCelebration(winner);
+        this.showCelebration(roundData);
     },
 
     // --- Stats ---
 
     viewStats() {
+        this.statsReturnScreen = document.querySelector('.screen.active').id;
         this.renderStats();
+        this.showStatsTab(this.sessionActive ? 'session' : 'history');
         this.showScreen('screen-stats');
+    },
+
+    backFromStats() {
+        this.showScreen(this.statsReturnScreen);
     },
 
     backToFinal() {
         this.showScreen('screen-final');
     },
 
-    showStatsTab(tab, evt) {
-        document.querySelectorAll('.stats-tab').forEach(btn => btn.classList.remove('active'));
-        if (evt && evt.target) {
-            evt.target.classList.add('active');
-        }
+    showStatsTab(tab) {
+        document.querySelectorAll('.stats-tab').forEach(btn => {
+            btn.classList.toggle('active', btn.dataset.tab === tab);
+        });
+        document.querySelectorAll('.stats-content').forEach(content => {
+            content.classList.toggle('active', content.id === `stats-${tab}`);
+        });
+    },
 
-        document.querySelectorAll('.stats-content').forEach(c => c.classList.remove('active'));
-
-        if (tab === 'session') {
-            document.getElementById('stats-session').classList.add('active');
-        } else if (tab === 'history') {
-            document.getElementById('stats-history').classList.add('active');
-        } else if (tab === 'players') {
-            document.getElementById('stats-players').classList.add('active');
-        }
+    /** Nombre visible de una temática a partir de su clave interna. */
+    categoryLabel(category) {
+        const option = [...document.getElementById('category').options].find(o => o.value === category);
+        return option ? option.textContent : escapeHtml(category);
     },
 
     renderStats() {
@@ -1029,7 +1138,7 @@ const game = {
         const roundsList = document.getElementById('sessionRoundsList');
 
         if (!this.sessionActive || this.sessionRounds.length === 0) {
-            roundsList.innerHTML = '<p style="text-align: center; padding: 40px; opacity: 0.7;">No hay rondas en esta sesión aún.<br><br>Declara un ganador después de cada ronda para verlas aquí.</p>';
+            roundsList.innerHTML = '<p style="text-align: center; padding: 40px; opacity: 0.7;">No hay rondas en esta sesión aún.<br><br>Declará un ganador después de cada ronda para verlas aquí.</p>';
             return;
         }
 
@@ -1064,7 +1173,7 @@ const game = {
                     <div class="scoreboard-list">
                         ${scoreEntries.map(([name, points]) => `
                             <div class="scoreboard-item">
-                                <span class="scoreboard-name">${name}</span>
+                                <span class="scoreboard-name">${escapeHtml(name)}</span>
                                 <span class="scoreboard-points">${points}</span>
                             </div>
                         `).join('')}
@@ -1082,12 +1191,12 @@ const game = {
                 <div class="session-round-item ${winClass}">
                     <div class="round-header">
                         <span style="font-weight: bold;">Ronda ${round.roundNumber}</span>
-                        <span style="opacity: 0.8;">${round.category}</span>
+                        <span style="opacity: 0.8;">${this.categoryLabel(round.category)}</span>
                     </div>
-                    <div class="round-word">${round.word}</div>
+                    <div class="round-word">${escapeHtml(round.word)}</div>
                     <div class="round-winner">Ganó: ${winnerText}</div>
                     <div style="font-size: 0.85rem; opacity: 0.7; margin-top: 5px;">
-                        Impostores: ${round.impostors.join(', ')}
+                        Impostores: ${round.impostors.map(escapeHtml).join(', ')}
                     </div>
                 </div>
             `;
@@ -1116,8 +1225,8 @@ const game = {
             return `
                 <div class="history-item ${winClass}">
                     <div class="history-date">${dateStr}</div>
-                    <div class="history-word">Palabra: ${g.word}</div>
-                    <div style="font-size: 0.9rem; opacity: 0.8;">Categoría: ${g.category}</div>
+                    <div class="history-word">Palabra: ${escapeHtml(g.word)}</div>
+                    <div style="font-size: 0.9rem; opacity: 0.8;">Temática: ${this.categoryLabel(g.category)}</div>
                     <div class="history-winner">${winnerText}</div>
                     <div style="font-size: 0.85rem; opacity: 0.7; margin-top: 5px;">
                         ${g.players.length} jugadores, ${g.impostorCount} impostor${g.impostorCount > 1 ? 'es' : ''}
@@ -1148,7 +1257,7 @@ const game = {
             const winRate = stat.gamesPlayed > 0 ? Math.round((stat.wins / stat.gamesPlayed) * 100) : 0;
             return `
                 <div class="player-stat-card">
-                    <div class="player-stat-name">${index + 1}. ${playerName}</div>
+                    <div class="player-stat-name">${index + 1}. ${escapeHtml(playerName)}</div>
                     <div class="player-stat-grid">
                         <div class="stat-item">
                             <div class="stat-value">${stat.gamesPlayed}</div>
@@ -1177,13 +1286,24 @@ const game = {
             screen.classList.remove('active');
         });
         document.getElementById(screenId).classList.add('active');
+        window.scrollTo(0, 0);
     }
 };
 
 // Inicializar
 window.addEventListener('load', () => {
+    // Una sola lista de temáticas en el HTML, compartida por las dos pantallas
+    document.getElementById('categoryRound').innerHTML = document.getElementById('category').innerHTML;
+
     game.loadTheme();
     game.loadSoundPreference();
+    game.loadLastPlayers();
     game.updateImpostorSuggestion();
     game.showScreen('screen-start');
+    game.offerSavedSession();
+});
+
+// El sistema libera el bloqueo de pantalla al salir de la app: se pide de nuevo al volver
+document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') game.keepScreenAwake();
 });
